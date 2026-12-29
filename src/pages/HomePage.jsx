@@ -21,6 +21,7 @@ import TypewriterHeadline from '../components/TypewriterHeadline';
 import AccessoryVisual from '../components/AccessoryVisual';
 import TechPhoneMockup from '../components/TechPhoneMockup';
 import HeroPromoShowcase from '../components/HeroPromoShowcase';
+import HeroBannerSlider from '../components/HeroBannerSlider';
 
 const PAGE_SIZE = 3;
 const TOTAL_FEATURED_PAGES = Math.ceil(SCOOTERS.length / PAGE_SIZE);
@@ -48,6 +49,9 @@ export default function HomePage() {
 
   return (
     <div>
+      {/* Full-Width Finger-Swipeable 3-Banner Slider with Dots */}
+      <HeroBannerSlider />
+
       {/* HERO — Typewriter Headline + Scroll Parallax */}
       <section
         ref={heroRef}
