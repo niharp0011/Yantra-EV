@@ -20,6 +20,7 @@ import StatCounter from '../components/StatCounter';
 import TypewriterHeadline from '../components/TypewriterHeadline';
 import AccessoryVisual from '../components/AccessoryVisual';
 import TechPhoneMockup from '../components/TechPhoneMockup';
+import HeroPromoShowcase from '../components/HeroPromoShowcase';
 
 const PAGE_SIZE = 3;
 const TOTAL_FEATURED_PAGES = Math.ceil(SCOOTERS.length / PAGE_SIZE);
@@ -60,17 +61,7 @@ export default function HomePage() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="relative order-2 lg:order-1 lg:col-span-7 will-change-transform"
           >
-            <motion.div
-              animate={{ y: [0, -7, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              className="relative overflow-hidden rounded-[6px]"
-            >
-              <img
-                src={IMG.hero}
-                alt="VOLT Model 1 pearl white electric scooter"
-                className="aspect-[4/3] max-h-[460px] w-full object-cover object-center"
-              />
-            </motion.div>
+            <HeroPromoShowcase />
           </motion.div>
 
           <motion.div
@@ -219,15 +210,20 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {ACCESSORIES.slice(0, 4).map((acc) => (
-            <div
+          {ACCESSORIES.slice(0, 4).map((acc, i) => (
+            <motion.div
               key={acc.id}
-              className="flex flex-col rounded-[6px] border border-[#D6CFC3] bg-[#FCFBF9] p-3.5 transition hover:border-[#9E6B40]"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -5 }}
+              className="group flex flex-col rounded-[6px] border border-[#D6CFC3] bg-[#FCFBF9] p-3.5 transition-shadow hover:border-[#9E6B40] hover:shadow-[0_14px_30px_rgba(28,26,23,0.08)]"
             >
               <AccessoryVisual type={acc.visual} />
               <div className="mt-3 flex flex-1 flex-col">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-display text-[13px] font-bold text-[#1C1A17]">{acc.name}</h3>
+                  <h3 className="font-display text-[13px] font-bold text-[#1C1A17] group-hover:text-[#9E6B40] transition-colors">{acc.name}</h3>
                   <span className="font-display text-[13px] font-bold text-[#1C1A17] tabular-nums">
                     {formatPrice(acc.price)}
                   </span>
@@ -236,12 +232,12 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => addAccessoryToCart(acc, 1, true)}
-                  className="mt-3 flex h-9 w-full items-center justify-center gap-1.5 rounded-[3px] border border-[#1C1A17] font-display text-[10px] font-bold tracking-[0.08em] uppercase text-[#1C1A17] transition hover:bg-[#1C1A17] hover:text-white"
+                  className="mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-[3px] border border-[#1C1A17] font-display text-[10px] font-bold tracking-[0.08em] uppercase text-[#1C1A17] transition hover:bg-[#1C1A17] hover:text-white"
                 >
                   <ShoppingBag className="h-3 w-3" /> Add to Cart
                 </button>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
@@ -269,8 +265,16 @@ export default function HomePage() {
                 title: 'Intuitive Control',
                 text: 'Linear regenerative throttle, reverse park assist, and a sunlight-readable cluster that removes clutter.',
               },
-            ].map((pillar) => (
-              <div key={pillar.title} className="flex items-start gap-4 rounded-[6px] border border-[#D6CFC3] bg-[#FCFBF9] p-6">
+            ].map((pillar, i) => (
+              <motion.div
+                key={pillar.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.4, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -4 }}
+                className="flex items-start gap-4 rounded-[6px] border border-[#D6CFC3] bg-[#FCFBF9] p-6 transition-shadow hover:border-[#9E6B40] hover:shadow-[0_12px_28px_rgba(28,26,23,0.06)]"
+              >
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-[#D6CFC3] bg-[#F3EFE7] text-[#1C1A17]">
                   <pillar.icon className="h-5 w-5" strokeWidth={1.7} />
                 </div>
@@ -278,7 +282,7 @@ export default function HomePage() {
                   <h3 className="font-display text-[15px] font-bold text-[#1C1A17]">{pillar.title}</h3>
                   <p className="mt-1.5 text-[13px] leading-relaxed text-[#5C5750]">{pillar.text}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

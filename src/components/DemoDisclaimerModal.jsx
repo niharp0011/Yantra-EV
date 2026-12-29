@@ -58,7 +58,7 @@ export default function DemoDisclaimerModal({ open, onClose }) {
                 Designed &amp; Developed by <strong>Yantrashri Technologies</strong>.
               </p>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
                 <button
                   type="button"
                   onClick={onClose}

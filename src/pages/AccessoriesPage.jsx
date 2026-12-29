@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react';
 import { ACCESSORIES, formatPrice } from '../data/scooters';
 import { useStore } from '../context/StoreContext';
@@ -57,12 +58,17 @@ export default function AccessoriesPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {items.map((acc) => (
-          <article
+        {items.map((acc, i) => (
+          <motion.article
             key={acc.id}
-            className="flex flex-col rounded-[6px] border border-[#D6CFC3] bg-[#FCFBF9] p-4 transition hover:border-[#9E6B40]/70 hover:shadow-[0_12px_28px_rgba(28,26,23,0.06)]"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.4, delay: Math.min(i * 0.05, 0.25), ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ y: -5 }}
+            className="group flex flex-col rounded-[6px] border border-[#D6CFC3] bg-[#FCFBF9] p-4 transition-shadow hover:border-[#9E6B40]/80 hover:shadow-[0_14px_30px_rgba(28,26,23,0.08)]"
           >
-            <div className="relative">
+            <div className="relative overflow-hidden rounded-[4px]">
               <AccessoryVisual type={acc.visual} />
               <span className="absolute left-3 top-3 rounded-[2px] border border-[#D6CFC3] bg-[#FCFBF9]/92 px-2 py-0.5 font-display text-[9px] font-bold tracking-[0.1em] uppercase text-[#1C1A17]">
                 {acc.badge}
@@ -70,7 +76,7 @@ export default function AccessoriesPage() {
             </div>
             <div className="mt-4 flex flex-1 flex-col">
               <div className="flex items-start justify-between gap-2">
-                <h2 className="font-display text-[15px] font-extrabold text-[#1C1A17]">{acc.name}</h2>
+                <h2 className="font-display text-[15px] font-extrabold text-[#1C1A17] transition-colors group-hover:text-[#9E6B40]">{acc.name}</h2>
                 <span className="font-display text-[15px] font-bold text-[#1C1A17] tabular-nums">
                   {formatPrice(acc.price)}
                 </span>
@@ -82,12 +88,12 @@ export default function AccessoriesPage() {
               <button
                 type="button"
                 onClick={() => addAccessoryToCart(acc, 1, true)}
-                className="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-[3px] bg-[#9E6B40] font-display text-[11px] font-bold tracking-[0.08em] uppercase text-white transition hover:bg-[#855732]"
+                className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-[3px] bg-[#9E6B40] font-display text-[11px] font-bold tracking-[0.08em] uppercase text-white transition hover:bg-[#855732]"
               >
                 <ShoppingBag className="h-3.5 w-3.5" /> Add to Cart
               </button>
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -151,14 +152,14 @@ export default function Navbar() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="Search scooters"
-            className="flex h-10 w-10 items-center justify-center rounded-[4px] text-[#1C1A17] transition hover:bg-[#F3EFE7]"
+            className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-[4px] text-[#1C1A17] transition hover:bg-[#F3EFE7]"
           >
-            <Search className="h-[18px] w-[18px]" strokeWidth={1.7} />
+            <Search className="h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]" strokeWidth={1.7} />
           </button>
 
           <Link
@@ -173,11 +174,11 @@ export default function Navbar() {
             type="button"
             onClick={() => setWishlistOpen(true)}
             aria-label="Open wishlist"
-            className="relative flex h-10 w-10 items-center justify-center rounded-[4px] text-[#1C1A17] transition hover:bg-[#F3EFE7]"
+            className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-[4px] text-[#1C1A17] transition hover:bg-[#F3EFE7]"
           >
-            <Heart className="h-[18px] w-[18px]" strokeWidth={1.7} />
+            <Heart className="h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]" strokeWidth={1.7} />
             {wishlist.length > 0 && (
-              <span className="absolute right-1.5 top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#9E6B40] px-1 text-[10px] font-bold text-white tabular-nums">
+              <span className="absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#9E6B40] px-1 text-[10px] font-bold text-white tabular-nums">
                 {wishlist.length}
               </span>
             )}
@@ -187,12 +188,12 @@ export default function Navbar() {
             type="button"
             onClick={() => setCartOpen(true)}
             aria-label="Open cart"
-            className="flex h-10 items-center gap-1.5 rounded-[4px] px-2.5 text-[12px] font-medium text-[#1C1A17] transition hover:bg-[#F3EFE7]"
+            className="relative flex h-9 w-9 sm:w-auto sm:h-10 items-center justify-center sm:gap-1.5 rounded-[4px] sm:px-2.5 text-[12px] font-medium text-[#1C1A17] transition hover:bg-[#F3EFE7]"
           >
-            <ShoppingCart className="h-[18px] w-[18px]" strokeWidth={1.7} />
+            <ShoppingCart className="h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]" strokeWidth={1.7} />
             <span className="hidden sm:inline tabular-nums">Cart: {cartCount}</span>
             {cartCount > 0 && (
-              <span className="sm:hidden flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#9E6B40] px-1 text-[10px] font-bold text-white tabular-nums">
+              <span className="sm:hidden absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#9E6B40] px-1 text-[10px] font-bold text-white tabular-nums">
                 {cartCount}
               </span>
             )}
@@ -202,7 +203,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
-            className="flex lg:hidden h-10 w-10 items-center justify-center rounded-[4px] text-[#1C1A17] hover:bg-[#F3EFE7]"
+            className="flex lg:hidden h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-[4px] text-[#1C1A17] hover:bg-[#F3EFE7]"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -281,60 +282,65 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Mobile Menu Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 z-50 bg-[#1C1A17]/40 backdrop-blur-[2px] lg:hidden"
-            />
-            <motion.aside
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed right-0 top-0 z-50 flex h-full w-[300px] flex-col border-l border-[#D6CFC3] bg-[#FCFBF9] p-6 lg:hidden"
-            >
-              <div className="flex items-center justify-between border-b border-[#EBE4D9] pb-4">
-                <BrandLogo compact />
-                <button
-                  type="button"
+      {/* Mobile Menu Drawer via Portal so backdrop-blur on header never clips it */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {mobileOpen && (
+              <>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
                   onClick={() => setMobileOpen(false)}
-                  aria-label="Close menu"
-                  className="flex h-10 w-10 items-center justify-center rounded-[4px] hover:bg-[#F3EFE7]"
+                  className="fixed inset-0 z-[90] bg-[#14181C]/55 backdrop-blur-[3px] lg:hidden"
+                />
+                <motion.aside
+                  initial={{ x: '100%' }}
+                  animate={{ x: 0 }}
+                  exit={{ x: '100%' }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className="fixed right-0 top-0 z-[100] flex h-dvh w-[min(86vw,310px)] flex-col border-l border-[#D6CFC3] bg-[#FCFBF9] p-6 shadow-2xl overflow-y-auto lg:hidden"
                 >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              <nav className="mt-6 flex flex-col gap-1">
-                {[
-                  { to: '/', label: 'Home' },
-                  { to: '/scooters', label: 'All Scooters (12)' },
-                  { to: '/accessories', label: 'Accessories & Parts' },
-                  { to: '/technology', label: 'Technology & App' },
-                  { to: '/compare', label: 'Compare Models' },
-                  { to: '/test-ride', label: 'Test Ride & Support' },
-                  { to: '/about', label: 'About Us' },
-                  { to: '/orders', label: 'My Orders & Rides' },
-                ].map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex h-12 items-center border-b border-[#EBE4D9] font-display text-[13px] font-bold tracking-[0.06em] uppercase text-[#1C1A17] hover:text-[#9E6B40]"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </nav>
-            </motion.aside>
-          </>
+                  <div className="flex items-center justify-between border-b border-[#EBE4D9] pb-4">
+                    <BrandLogo compact />
+                    <button
+                      type="button"
+                      onClick={() => setMobileOpen(false)}
+                      aria-label="Close menu"
+                      className="flex h-10 w-10 items-center justify-center rounded-[4px] hover:bg-[#F3EFE7]"
+                    >
+                      <X className="h-5 w-5" />
+                    </button>
+                  </div>
+                  <nav className="mt-4 flex flex-col">
+                    {[
+                      { to: '/', label: 'Home' },
+                      { to: '/scooters', label: 'All Scooters (12)' },
+                      { to: '/accessories', label: 'Accessories & Parts' },
+                      { to: '/technology', label: 'Technology & App' },
+                      { to: '/compare', label: 'Compare Models' },
+                      { to: '/test-ride', label: 'Test Ride & Support' },
+                      { to: '/about', label: 'About Us' },
+                      { to: '/contact', label: 'Contact Us' },
+                      { to: '/orders', label: 'My Orders & Rides' },
+                    ].map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={() => setMobileOpen(false)}
+                        className="flex h-12 items-center border-b border-[#EBE4D9] font-display text-[12px] font-bold tracking-[0.07em] uppercase text-[#1C1A17] transition hover:pl-1.5 hover:text-[#9E6B40]"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </nav>
+                </motion.aside>
+              </>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </header>
   );
 }
