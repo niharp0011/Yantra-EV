@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -6,17 +6,20 @@ import CartDrawer from './components/CartDrawer';
 import WishlistDrawer from './components/WishlistDrawer';
 import ToastContainer from './components/ToastContainer';
 import DemoDisclaimerModal from './components/DemoDisclaimerModal';
+import PageSkeleton from './components/PageSkeleton';
 import HomePage from './pages/HomePage';
-import ScootersPage from './pages/ScootersPage';
-import ScooterDetailPage from './pages/ScooterDetailPage';
-import ComparePage from './pages/ComparePage';
-import TechnologyPage from './pages/TechnologyPage';
-import AccessoriesPage from './pages/AccessoriesPage';
-import TestRidePage from './pages/TestRidePage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import CheckoutPage from './pages/CheckoutPage';
-import OrdersPage from './pages/OrdersPage';
+
+// Code-split inner routes with layout-matched skeleton fallback
+const ScootersPage = lazy(() => import('./pages/ScootersPage'));
+const ScooterDetailPage = lazy(() => import('./pages/ScooterDetailPage'));
+const ComparePage = lazy(() => import('./pages/ComparePage'));
+const TechnologyPage = lazy(() => import('./pages/TechnologyPage'));
+const AccessoriesPage = lazy(() => import('./pages/AccessoriesPage'));
+const TestRidePage = lazy(() => import('./pages/TestRidePage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
+const OrdersPage = lazy(() => import('./pages/OrdersPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -55,20 +58,22 @@ export default function App() {
       <ScrollToTop />
       <Navbar />
       <main className="flex-1">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/scooters" element={<ScootersPage />} />
-          <Route path="/scooter/:slug" element={<ScooterDetailPage />} />
-          <Route path="/accessories" element={<AccessoriesPage />} />
-          <Route path="/technology" element={<TechnologyPage />} />
-          <Route path="/compare" element={<ComparePage />} />
-          <Route path="/test-ride" element={<TestRidePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/orders" element={<OrdersPage />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
+        <Suspense fallback={<PageSkeleton />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/scooters" element={<ScootersPage />} />
+            <Route path="/scooter/:slug" element={<ScooterDetailPage />} />
+            <Route path="/accessories" element={<AccessoriesPage />} />
+            <Route path="/technology" element={<TechnologyPage />} />
+            <Route path="/compare" element={<ComparePage />} />
+            <Route path="/test-ride" element={<TestRidePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/orders" element={<OrdersPage />} />
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer onOpenDemoInfo={() => setDemoModalOpen(true)} />
       <CartDrawer />

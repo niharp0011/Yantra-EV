@@ -24,6 +24,7 @@ import StatCounter from '../components/StatCounter';
 import AccessoryVisual from '../components/AccessoryVisual';
 import TechPhoneMockup from '../components/TechPhoneMockup';
 import HeroBannerSlider from '../components/HeroBannerSlider';
+import SmartImage from '../components/SmartImage';
 
 const PAGE_SIZE = 3;
 const TOTAL_FEATURED_PAGES = Math.ceil(SCOOTERS.length / PAGE_SIZE);
@@ -250,7 +251,7 @@ export default function HomePage() {
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 overflow-hidden"
             >
-              <img
+              <SmartImage
                 src="/assets/ev-eco-sustainability.jpg"
                 alt="Zero-emission VOLT electric scooter parked in sunlit green courtyard"
                 loading="lazy"

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeftRight, Heart, Star } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { VARIANT_FILTERS, formatPrice } from '../data/scooters';
+import SmartImage from './SmartImage';
 
 export default function ScooterCard({ scooter, index = 0 }) {
   const { wishlist, compare, toggleWishlist, toggleCompare, addToCart } = useStore();
@@ -24,7 +25,7 @@ export default function ScooterCard({ scooter, index = 0 }) {
       {/* Studio Image Inset */}
       <div className="relative overflow-hidden rounded-[4px] bg-[#F3EFE7] aspect-[4/3]">
         <Link to={`/scooter/${scooter.slug}`} className="block h-full w-full">
-          <img
+          <SmartImage
             src={activeColor.image}
             alt={`${scooter.name} in ${activeColor.name}`}
             loading="lazy"
