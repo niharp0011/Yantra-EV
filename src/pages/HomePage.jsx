@@ -1,6 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   BatteryCharging,
@@ -11,16 +11,14 @@ import {
   ShoppingBag,
   Star,
 } from 'lucide-react';
-import { ACCESSORIES, IMG, SCOOTERS, TESTIMONIALS, formatPrice } from '../data/scooters';
+import { ACCESSORIES, SCOOTERS, TESTIMONIALS, formatPrice } from '../data/scooters';
 import { useStore } from '../context/StoreContext';
 import ScooterCard from '../components/ScooterCard';
 import ThemeCarousel from '../components/ThemeCarousel';
 import SavingsCalculator from '../components/SavingsCalculator';
 import StatCounter from '../components/StatCounter';
-import TypewriterHeadline from '../components/TypewriterHeadline';
 import AccessoryVisual from '../components/AccessoryVisual';
 import TechPhoneMockup from '../components/TechPhoneMockup';
-import HeroPromoShowcase from '../components/HeroPromoShowcase';
 import HeroBannerSlider from '../components/HeroBannerSlider';
 
 const PAGE_SIZE = 3;
@@ -31,16 +29,6 @@ export default function HomePage() {
   const [featuredPage, setFeaturedPage] = useState(1);
   const [reviewIdx, setReviewIdx] = useState(0);
 
-  // Scroll-driven hero parallax & depth
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const scooterY = useTransform(scrollYProgress, [0, 1], [0, 56]);
-  const scooterScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, 28]);
-
   const visibleFeatured = SCOOTERS.slice(
     (featuredPage - 1) * PAGE_SIZE,
     featuredPage * PAGE_SIZE
@@ -49,64 +37,8 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Full-Width Finger-Swipeable 3-Banner Slider with Dots */}
+      {/* Full-Bleed Cinematic 3-Banner Editorial Slider (Typewriter + Multi-Scooter Stage + Finger Swipe) */}
       <HeroBannerSlider />
-
-      {/* HERO — Typewriter Headline + Scroll Parallax */}
-      <section
-        ref={heroRef}
-        className="relative overflow-hidden border-b border-[#EBE4D9] bg-[#F3EFE7]"
-      >
-        <div className="mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-8 px-4 py-10 sm:px-6 md:py-14 lg:grid-cols-12 lg:gap-10 lg:px-8 xl:px-12 lg:py-16">
-          <motion.div
-            style={{ y: scooterY, scale: scooterScale }}
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="relative order-2 lg:order-1 lg:col-span-7 will-change-transform"
-          >
-            <HeroPromoShowcase />
-          </motion.div>
-
-          <motion.div
-            style={{ y: copyY }}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="order-1 lg:order-2 lg:col-span-5"
-          >
-            <span className="inline-block rounded-[2px] border border-[#D6CFC3] bg-[#FCFBF9] px-2.5 py-1 font-display text-[10px] font-bold tracking-[0.14em] uppercase text-[#9E6B40]">
-              VOLT by Yantrashree
-            </span>
-            <TypewriterHeadline className="mt-3 min-h-[86px] sm:min-h-[112px] lg:min-h-[140px] font-display text-[clamp(1.75rem,4.6vw,3rem)] font-extrabold leading-[1.06] tracking-[-0.015em] uppercase text-[#1C1A17]" />
-            <p className="mt-3 max-w-[400px] text-[15px] leading-relaxed text-[#5C5750]">
-              Minimalist Scandinavian design engineered for Indian roads.
-              Starting at <span className="font-semibold text-[#1C1A17] tabular-nums">{formatPrice(89999)}</span>.
-            </p>
-            <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-              <Link
-                to="/scooter/model-1"
-                className="inline-flex h-11 items-center justify-center rounded-[3px] border border-[#1C1A17] bg-transparent px-6 font-display text-[12px] font-bold tracking-[0.08em] uppercase text-[#1C1A17] transition hover:bg-[#1C1A17] hover:text-[#FCFBF9]"
-              >
-                DISCOVER MODEL 1
-              </Link>
-              <Link
-                to="/test-ride"
-                className="font-display text-[12px] font-bold tracking-[0.08em] uppercase text-[#9E6B40] underline decoration-[#9E6B40]/70 underline-offset-4 transition hover:text-[#855732]"
-              >
-                BOOK TEST RIDE
-              </Link>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#D6CFC3] pt-5 text-[12px] text-[#5C5750] tabular-nums">
-              <span>Up to 180 km IDC range</span>
-              <span>·</span>
-              <span>IP67 sealed battery</span>
-              <span>·</span>
-              <span>5-yr warranty</span>
-            </div>
-          </motion.div>
-        </div>
-      </section>
 
       {/* Auto-Scrolling Infinite Theme Carousel */}
       <ThemeCarousel />
