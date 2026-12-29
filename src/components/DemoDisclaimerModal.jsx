@@ -58,11 +58,11 @@ export default function DemoDisclaimerModal({ open, onClose }) {
                 Designed &amp; Developed by <strong>Yantrashri Technologies</strong>.
               </p>
 
-              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="flex h-11 flex-1 items-center justify-center rounded-[3px] bg-[#9E6B40] px-5 font-display text-[11px] font-bold tracking-[0.08em] uppercase text-white transition hover:bg-[#855732]"
+                  className="flex h-11 w-full shrink-0 items-center justify-center rounded-[3px] bg-[#9E6B40] px-5 font-display text-[11px] font-bold tracking-[0.08em] uppercase text-white transition hover:bg-[#855732] sm:flex-1 sm:shrink"
                 >
                   Explore Demo
                 </button>
@@ -70,7 +70,7 @@ export default function DemoDisclaimerModal({ open, onClose }) {
                   href="https://yantrashri.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-[3px] border border-[#1E2429] bg-transparent px-4 font-display text-[11px] font-bold tracking-[0.06em] uppercase text-[#1E2429] transition hover:bg-[#1E2429] hover:text-white"
+                  className="flex h-11 w-full shrink-0 items-center justify-center gap-1.5 rounded-[3px] border border-[#1E2429] bg-transparent px-4 font-display text-[11px] font-bold tracking-[0.06em] uppercase text-[#1E2429] transition hover:bg-[#1E2429] hover:text-white sm:flex-1 sm:shrink"
                 >
                   Visit Yantrashri <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
