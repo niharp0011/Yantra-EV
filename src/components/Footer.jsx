@@ -143,7 +143,7 @@ export default function Footer({ onOpenDemoInfo }) {
       <div className="border-t border-[#D6CFC3] bg-[#1E2429] text-[#E6E3DC]">
         <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-3 px-4 py-4 text-center text-[12px] sm:flex-row sm:px-6 sm:text-left lg:px-8 xl:px-12">
           <p>
-            Crafted by{' '}
+            Designed by <strong className="text-white">Nihar Patel</strong> · Crafted at{' '}
             <a
               href="https://yantrashri.vercel.app"
               target="_blank"
@@ -176,7 +176,7 @@ export default function Footer({ onOpenDemoInfo }) {
       {/* Bottom Legal Bar */}
       <div className="border-t border-[#D6CFC3]/50 bg-[#E4DCD0]">
         <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-2 px-4 py-4 text-[11px] text-[#5C5750] sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} VOLT Concept Showcase · Designed &amp; Developed by Yantrashri Technologies.</p>
+          <p>© {new Date().getFullYear()} VOLT Concept Showcase · Designed by <strong>Nihar Patel</strong> · Yantrashri Technologies.</p>
           <p className="font-medium tracking-[0.04em]">UI/UX Demo Preview · Simulated Data</p>
         </div>
       </div>

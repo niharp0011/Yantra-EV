@@ -55,7 +55,7 @@ export default function DemoDisclaimerModal({ open, onClose }) {
               </p>
 
               <p className="mt-4 rounded-[4px] border border-[#EBE4D9] bg-[#F3EFE7] px-4 py-3 text-[13px] text-[#1C1A17]">
-                Designed &amp; Developed by <strong>Yantrashri Technologies</strong>.
+                Designed by <strong>Nihar Patel</strong> · Developed by <strong>Yantrashri Technologies</strong>.
               </p>
 
               <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
