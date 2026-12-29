@@ -92,30 +92,30 @@ export default function HomePage() {
         </AnimatePresence>
       </section>
 
-      {/* Dark Slate Technology & Smart App Teaser (Matches Reference Layout) */}
-      <section className="bg-[#1E2429] py-16 text-[#F4F3EF] lg:py-20">
+      {/* Battery Intelligence & Smart App Teaser — Warm Scandinavian Palette */}
+      <section className="border-y border-[#D6CFC3] bg-[#F3EFE7] py-16 text-[#1C1A17] lg:py-20">
         <div className="mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6 space-y-5">
-            <span className="font-display text-[10px] font-bold tracking-[0.16em] uppercase text-[#2FB39B]">
+            <span className="font-display text-[10px] font-bold tracking-[0.16em] uppercase text-[#9E6B40]">
               Technology &amp; Smart App
             </span>
-            <h2 className="font-display text-[28px] sm:text-[36px] font-extrabold leading-[1.08] uppercase text-white">
+            <h2 className="font-display text-[28px] sm:text-[36px] font-extrabold leading-[1.08] uppercase text-[#1C1A17]">
               Battery Intelligence, Connected Live.
             </h2>
-            <p className="max-w-[490px] text-[14px] leading-relaxed text-[#C2C9D0]">
-              Track live range, cell temperature, GPS location, riding modes, and service reminders from one calm dark-mode app.
+            <p className="max-w-[490px] text-[14px] leading-relaxed text-[#5C5750]">
+              Track live range, cell temperature, GPS location, riding modes, and service reminders from one calm connected app.
             </p>
             <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="overflow-hidden rounded-[6px] border border-white/10">
+              <div className="overflow-hidden rounded-[6px] border border-[#D6CFC3] bg-[#FCFBF9] shadow-sm transition hover:border-[#9E6B40]">
                 <AccessoryVisual type="battery" />
               </div>
-              <div className="overflow-hidden rounded-[6px] border border-white/10">
+              <div className="overflow-hidden rounded-[6px] border border-[#D6CFC3] bg-[#FCFBF9] shadow-sm transition hover:border-[#9E6B40]">
                 <AccessoryVisual type="motor" />
               </div>
             </div>
             <Link
               to="/technology"
-              className="mt-2 inline-flex h-11 items-center gap-2 rounded-[3px] bg-[#2FB39B] px-6 font-display text-[11px] font-bold tracking-[0.08em] uppercase text-[#0E1316] transition hover:bg-[#259984]"
+              className="mt-2 inline-flex h-11 items-center gap-2 rounded-[3px] bg-[#9E6B40] px-6 font-display text-[11px] font-bold tracking-[0.08em] uppercase text-white transition hover:bg-[#855732]"
             >
               Explore Technology <ArrowRight className="h-4 w-4" />
             </Link>
