@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-frame: #ede5d8;
+  --color-canvas: #fcfbf9;
+  --color-studio: #f3efe7;
+  --color-band: #ebe4d9;
+  --color-ink: #1c1a17;
+  --color-ink-muted: #5c5750;
+  --color-border-soft: #d6cfc3;
+  --color-accent: #9e6b40;
+  --color-accent-hover: #855732;
+  --color-sage: #7a8570;
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Infinite auto-scrolling horizontal marquee carousel */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom warm-toned range slider */
+input[type="range"].ev-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: #d6cfc3;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].ev-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #9e6b40;
+  border: 2px solid #fcfbf9;
+  box-shadow: 0 1px 4px rgba(28, 26, 23, 0.25);
+  cursor: pointer;
+}
+
+input[type="range"].ev-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #9e6b40;
+  border: 2px solid #fcfbf9;
+  box-shadow: 0 1px 4px rgba(28, 26, 23, 0.25);
+  cursor: pointer;
+}
+
+/* Crisp subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3efe7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfc8bc;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9e6b40;
+}
