@@ -7,9 +7,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Cpu,
+  Leaf,
   MousePointerClick,
+  Recycle,
   ShoppingBag,
   Star,
+  Trees,
+  Wind,
 } from 'lucide-react';
 import { ACCESSORIES, SCOOTERS, TESTIMONIALS, formatPrice } from '../data/scooters';
 import { useStore } from '../context/StoreContext';
@@ -231,6 +235,83 @@ export default function HomePage() {
           <StatCounter value={88} suffix="%" label="Lower Fuel Cost" />
           <StatCounter value={0} suffix=" g/km" label="Tailpipe Emissions" />
           <StatCounter value={1200} suffix="+" label="Swap & Charge Hubs" />
+        </div>
+      </section>
+
+      {/* Environment Saving & Sustainability Impact Section */}
+      <section className="mx-auto max-w-[1320px] px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
+        <div className="overflow-hidden rounded-[8px] border border-[#D6CFC3] bg-[#F3EFE7]">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-12">
+            {/* Editorial Gemini Lifestyle Photo */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 overflow-hidden"
+            >
+              <img
+                src="/assets/ev-eco-sustainability.jpg"
+                alt="Zero-emission VOLT electric scooter parked in sunlit green courtyard"
+                loading="lazy"
+                className="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-[1.03] lg:h-full lg:min-h-[420px]"
+              />
+            </motion.div>
+
+            {/* Impact Details */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 p-6 sm:p-8 lg:p-10 space-y-5"
+            >
+              <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#7A8570]/40 bg-[#7A8570]/12 px-2.5 py-1 font-display text-[10px] font-bold tracking-[0.14em] uppercase text-[#4B5642]">
+                <Leaf className="h-3.5 w-3.5" /> Environment Impact
+              </span>
+              <h2 className="font-display text-[26px] sm:text-[32px] font-extrabold leading-[1.1] uppercase text-[#1C1A17]">
+                Cleaner Air on Every Kilometer.
+              </h2>
+              <p className="text-[14px] leading-relaxed text-[#5C5750]">
+                Switching one daily petrol commute to VOLT prevents over <strong>600 kg of CO₂ every year</strong> —
+                roughly the same carbon absorbed by 28 mature trees — with zero exhaust fumes and near-silent streets.
+              </p>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 pt-1">
+                {[
+                  { icon: Wind, val: '0 g/km', label: 'Tailpipe CO₂' },
+                  { icon: Trees, val: '28 Trees', label: 'Yearly Offset' },
+                  { icon: Recycle, val: '64%', label: 'Recycled Alloy' },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-[5px] border border-[#D6CFC3] bg-[#FCFBF9] p-4 transition hover:-translate-y-0.5 hover:border-[#7A8570]"
+                  >
+                    <stat.icon className="h-4 w-4 text-[#7A8570]" />
+                    <div className="mt-2 font-display text-[16px] font-extrabold text-[#1C1A17] tabular-nums">
+                      {stat.val}
+                    </div>
+                    <div className="text-[11px] text-[#5C5750]">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-1 flex flex-wrap gap-3">
+                <Link
+                  to="/about"
+                  className="inline-flex h-10 items-center rounded-[3px] bg-[#1E2429] px-5 font-display text-[11px] font-bold tracking-[0.08em] uppercase text-white transition hover:bg-[#7A8570]"
+                >
+                  Our Sustainability Story
+                </Link>
+                <Link
+                  to="/scooters"
+                  className="inline-flex h-10 items-center rounded-[3px] border border-[#1C1A17] px-5 font-display text-[11px] font-bold tracking-[0.08em] uppercase text-[#1C1A17] transition hover:bg-[#FCFBF9]"
+                >
+                  Go Electric
+                </Link>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
